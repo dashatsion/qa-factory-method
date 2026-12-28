@@ -1,0 +1,28 @@
+{
+ "_doc": "One entry per feature scope. code_globs: files that belong to the feature. owns_globs: files that belong to this scope only, so shared code does not fan out. shared: true marks a scope of shared code that gets no card of its own.",
+ "ignore_globs": ["spec/**", "test/**", "*.md", ".github/**", "Dockerfile*"],
+ "scopes": {
+  "invoices": {
+   "title": "Billing → Invoices",
+   "owner": "qa-engineer-1",
+   "suite_ids": ["<suite id in your test management system>"],
+   "autotest_dirs": ["e2e/billing/invoices"],
+   "plan": "invoices",
+   "code_globs": ["app/billing/invoices/**", "frontend/billing/Invoices/**"],
+   "owns_globs": ["app/billing/invoices/export/**"]
+  },
+  "sign-in": {
+   "title": "Sign in, SSO, password reset",
+   "owner": "qa-engineer-2",
+   "suite_ids": ["<suite id>"],
+   "autotest_dirs": ["e2e/auth"],
+   "plan": "sign-in",
+   "code_globs": ["app/auth/**", "frontend/auth/**"]
+  },
+  "core-models": {
+   "title": "Shared models and base classes",
+   "shared": true,
+   "code_globs": ["app/models/base/**", "lib/**"]
+  }
+ }
+}
